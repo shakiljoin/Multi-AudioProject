@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Generated with https://github.com/shaka-project/shaka-packager version v3.7.0-bd16483-release-->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011" minBufferTime="PT2S" type="static" mediaPresentationDuration="PT41.291668S">
+  <Period id="0">
+    <AdaptationSet id="2" contentType="video" width="1920" height="1080" frameRate="12288/512" subsegmentAlignment="true" par="16:9">
+      <Representation id="0" bandwidth="1869669" codecs="avc1.640028" mimeType="video/mp4" sar="1:1">
+        <BaseURL>video_out.mp4</BaseURL>
+        <SegmentBase indexRange="877-956" timescale="12288">
+          <Initialization range="0-876"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="1" contentType="audio" lang="en" subsegmentStartsWithSAP="1" subsegmentAlignment="true">
+      <Representation id="1" bandwidth="130552" codecs="mp4a.40.2" mimeType="audio/mp4" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+        <BaseURL>en_out.mp4</BaseURL>
+        <SegmentBase indexRange="833-948" timescale="48000">
+          <Initialization range="0-832"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="0" contentType="audio" lang="hi" subsegmentStartsWithSAP="1" subsegmentAlignment="true">
+      <Representation id="2" bandwidth="129590" codecs="mp4a.40.2" mimeType="audio/mp4" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+        <BaseURL>hi_out.mp4</BaseURL>
+        <SegmentBase indexRange="833-948" timescale="48000">
+          <Initialization range="0-832"/>
+        </SegmentBase>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

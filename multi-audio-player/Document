@@ -1,0 +1,71 @@
+Good decision—starting fresh is the right move 👍
+Let’s do this clean, simple, no confusion, step-by-step.
+
+🎯 GOAL
+
+👉 Video player with:
+
+English audio 🎧
+Hindi audio 🎧
+Switch button working
+🧭 STEP 1 — Clean Folder
+
+Go to:
+
+C:\Users\shaki\Documents\AudioProject\video-project
+
+👉 Delete old files (important):
+
+manifest.mpd ❌
+*.m4s ❌
+*_out.mp4 ❌
+
+👉 Keep only:
+
+video.mp4
+english.mp3
+hindi.mp3
+packager.exe
+🧭 STEP 2 — Convert Audio (IMPORTANT)
+
+Run these:
+
+ffmpeg -i english.mp3 -c:a aac -b:a 128k en.mp4
+ffmpeg -i hindi.mp3 -c:a aac -b:a 128k hi.mp4
+
+👉 Now you will have:
+
+en.mp4
+hi.mp4
+🧭 STEP 3 — Create DASH (CORRECT COMMAND)
+
+Run this exactly:
+
+.\packager.exe in=video.mp4,stream=video,output=video_out.mp4 in=en.mp4,stream=audio,language=en,output=en_out.mp4 in=hi.mp4,stream=audio,language=hi,output=hi_out.mp4 --mpd_output manifest.mpd
+📦 After This You MUST See
+manifest.mpd   ✅
+video_out.mp4
+en_out.mp4
+hi_out.mp4
+🧭 STEP 4 — Start Server
+http-server --cors
+🧭 STEP 5 — React (NO CHANGE)
+
+Keep your code:
+
+player.load("http://127.0.0.1:8080/manifest.mpd");
+🧭 STEP 6 — Verify (VERY IMPORTANT)
+
+Open browser → press F12 → Console
+
+You should see:
+
+All tracks: [
+  { language: "en" },
+  { language: "hi" }
+]
+🎉 FINAL RESULT
+
+✔ English button
+✔ Hindi button
+✔ Audio switches correctly
